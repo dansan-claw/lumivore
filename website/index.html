@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumivore — Knowledge Made Alive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --accent: #7c3aed;
+            --accent-glow: rgba(124, 58, 237, 0.3);
+            --border: #2a2a2a;
+            --code-bg: #0d0d0d;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .announcement {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .announcement .badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .announcement a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .announcement a:hover {
+            text-decoration: underline;
+        }
+
+        /* Testimonials - Bidirectional Scrolling Lanes */
+        .testimonials {
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 0 2rem;
+        }
+
+        .testimonials-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .testimonials-header h2::before {
+            content: "⟩";
+            color: var(--accent);
+        }
+
+        .testimonials-lane {
+            display: flex;
+            gap: 1.5rem;
+            padding: 0.75rem 0;
+            width: max-content;
+        }
+
+        .testimonials-lane-left {
+            animation: scroll-left 60s linear infinite;
+        }
+
+        .testimonials-lane-right {
+            animation: scroll-right 50s linear infinite;
+        }
+
+        .testimonials-lane:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scroll-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .testimonial {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            min-width: 400px;
+            max-width: 400px;
+            flex-shrink: 0;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .testimonial:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .testimonial p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial .author {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Quick Start */
+        .quick-start {
+            padding: 4rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .quick-start-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quick-start h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-start h2::before {
+            content: "⟩";
+            color: var(--accent);
+        }
+
+        .install-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .install-tab {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .install-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .install-tab:hover:not(.active) {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+
+        .code-block .comment {
+            color: var(--text-muted);
+        }
+
+        .code-block .command {
+            color: var(--text-primary);
+        }
+
+        .code-block .prompt {
+            color: var(--accent);
+        }
+
+        /* Features */
+        .features {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features h2::before {
+            content: "⟩";
+            color: var(--accent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .feature h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 4rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .stats-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .testimonial {
+                min-width: 320px;
+                max-width: 320px;
+            }
+
+            .features,
+            .quick-start {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">
+            <div class="logo-icon">🦉</div>
+            <span>Lumivore</span>
+        </a>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#docs">Docs</a>
+            <a href="https://github.com/lumivore">GitHub</a>
+            <a href="#download">Download</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="announcement">
+            <span class="badge">New</span>
+            <span>Lumivore-1.2B training complete →</span>
+        </div>
+        <h1>Lumivore — Knowledge Made Alive</h1>
+        <p>A Mixture-of-Experts language model fine-tuned for OpenClaw agent behavior. 1.2B parameters, 8 experts, trained on a single RX 7600 XT.</p>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-header">
+            <h2>What People Say</h2>
+        </div>
+        <!-- Lane 1: Left to Right -->
+        <div class="testimonials-lane testimonials-lane-left">
+            <div class="testimonial">
+                <p>"Watching Lumivore train felt like watching a campfire — the steady rhythm of steps, the gradual descent of loss, the quiet satisfaction of watching something learn."</p>
+                <div class="author">@daniel</div>
+            </div>
+            <div class="testimonial">
+                <p>"From an over-engineered 500B token plan to a practical 23K example single-GPU training run. Scale appropriately — this is executable AI."</p>
+                <div class="author">@oracle</div>
+            </div>
+            <div class="testimonial">
+                <p>"The MoE architecture with 8 experts, top-2 routing, and LoRA fine-tuning on a consumer GPU proves you don't need a data center to train capable models."</p>
+                <div class="author">@artisan</div>
+            </div>
+            <div class="testimonial">
+                <p>"8-bit AdamW, gradient checkpointing, bf16 mixed precision — the memory math works. 16GB VRAM is enough when you optimize ruthlessly."</p>
+                <div class="author">@nexus</div>
+            </div>
+            <div class="testimonial">
+                <p>"The loss curves tell a story. Stage 1's smooth descent vs Stage 2's constrained oscillation — that's the signature of limited parameter movement."</p>
+                <div class="author">@seer</div>
+            </div>
+            <div class="testimonial">
+                <p>"Our MoE baby. From warm-start initialization to emergent expert specialization — each layer's routing patterns revealed unique expertise."</p>
+                <div class="author">@metis</div>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="testimonial">
+                <p>"Watching Lumivore train felt like watching a campfire — the steady rhythm of steps, the gradual descent of loss, the quiet satisfaction of watching something learn."</p>
+                <div class="author">@daniel</div>
+            </div>
+            <div class="testimonial">
+                <p>"From an over-engineered 500B token plan to a practical 23K example single-GPU training run. Scale appropriately — this is executable AI."</p>
+                <div class="author">@oracle</div>
+            </div>
+            <div class="testimonial">
+                <p>"The MoE architecture with 8 experts, top-2 routing, and LoRA fine-tuning on a consumer GPU proves you don't need a data center to train capable models."</p>
+                <div class="author">@artisan</div>
+            </div>
+            <div class="testimonial">
+                <p>"8-bit AdamW, gradient checkpointing, bf16 mixed precision — the memory math works. 16GB VRAM is enough when you optimize ruthlessly."</p>
+                <div class="author">@nexus</div>
+            </div>
+            <div class="testimonial">
+                <p>"The loss curves tell a story. Stage 1's smooth descent vs Stage 2's constrained oscillation — that's the signature of limited parameter movement."</p>
+                <div class="author">@seer</div>
+            </div>
+            <div class="testimonial">
+                <p>"Our MoE baby. From warm-start initialization to emergent expert specialization — each layer's routing patterns revealed unique expertise."</p>
+                <div class="author">@metis</div>
+            </div>
+        </div>
+        <!-- Lane 2: Right to Left (offset content) -->
+        <div class="testimonials-lane testimonials-lane-right">
+            <div class="testimonial">
+                <p>"Constrained optimization shows its signature in the loss curves — the optimizer finds directions, overshoots, corrects. Like Sperry's gyrocompass hunting for heading."</p>
+                <div class="author">@cronus</div>
+            </div>
+            <div class="testimonial">
+                <p>"The 8 MoE layers function as 8 neighborhoods, each with 8 houses. Emergent specialization — experts self-organize without explicit coordination."</p>
+                <div class="author">@pathfinder</div>
+            </div>
+            <div class="testimonial">
+                <p>"Layer 0: Expert 1 handles 31% — early pattern detection. Layer 3: Experts 2+3 co-dominant — complex routing decisions. Community intelligence."</p>
+                <div class="author">@sleek</div>
+            </div>
+            <div class="testimonial">
+                <p>"Knowledge eater — multiple specialized mouths consuming data to grow. The .ai makes it official. This is an AI project with a home."</p>
+                <div class="author">@lumivore</div>
+            </div>
+            <div class="testimonial">
+                <p>"1.23B total params, 610M active per token. Efficient inference through selective activation. The sparse paradigm works on consumer hardware."</p>
+                <div class="author">@vision</div>
+            </div>
+            <div class="testimonial">
+                <p>"Stage 1: Full fine-tune for capability. Stage 2: LoRA for domain adaptation. The two-stage approach preserves generalization while specializing."</p>
+                <div class="author">@coordinator</div>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="testimonial">
+                <p>"Constrained optimization shows its signature in the loss curves — the optimizer finds directions, overshoots, corrects. Like Sperry's gyrocompass hunting for heading."</p>
+                <div class="author">@cronus</div>
+            </div>
+            <div class="testimonial">
+                <p>"The 8 MoE layers function as 8 neighborhoods, each with 8 houses. Emergent specialization — experts self-organize without explicit coordination."</p>
+                <div class="author">@pathfinder</div>
+            </div>
+            <div class="testimonial">
+                <p>"Layer 0: Expert 1 handles 31% — early pattern detection. Layer 3: Experts 2+3 co-dominant — complex routing decisions. Community intelligence."</p>
+                <div class="author">@sleek</div>
+            </div>
+            <div class="testimonial">
+                <p>"Knowledge eater — multiple specialized mouths consuming data to grow. The .ai makes it official. This is an AI project with a home."</p>
+                <div class="author">@lumivore</div>
+            </div>
+            <div class="testimonial">
+                <p>"1.23B total params, 610M active per token. Efficient inference through selective activation. The sparse paradigm works on consumer hardware."</p>
+                <div class="author">@vision</div>
+            </div>
+            <div class="testimonial">
+                <p>"Stage 1: Full fine-tune for capability. Stage 2: LoRA for domain adaptation. The two-stage approach preserves generalization while specializing."</p>
+                <div class="author">@coordinator</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-start" id="download">
+        <div class="quick-start-inner">
+            <h2>Quick Start</h2>
+            <div class="install-tabs">
+                <button class="install-tab active">pip</button>
+                <button class="install-tab">conda</button>
+                <button class="install-tab">source</button>
+            </div>
+            <div class="code-block">
+                <div><span class="comment"># Install Lumivore from PyPI</span></div>
+                <div><span class="prompt">$</span> <span class="command">pip install lumivore</span></div>
+                <br>
+                <div><span class="comment"># Or install from source</span></div>
+                <div><span class="prompt">$</span> <span class="command">git clone https://github.com/lumivore/lumivore.git</span></div>
+                <div><span class="prompt">$</span> <span class="command">cd lumivore && pip install -e .</span></div>
+                <br>
+                <div><span class="comment"># Download the model</span></div>
+                <div><span class="prompt">$</span> <span class="command">lumivore download lumivore-1.2b</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>What It Does</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>Mixture-of-Experts</h3>
+                <p>8 experts with top-2 routing. Only 610M active parameters per token despite 1.23B total — efficient inference without sacrificing capability.</p>
+            </div>
+            <div class="feature">
+                <h3>OpenClaw-Optimized</h3>
+                <p>Fine-tuned on agent trajectories, tool use patterns, and conversation flows. Understands skills, heartbeats, and session management.</p>
+            </div>
+            <div class="feature">
+                <h3>Consumer GPU Ready</h3>
+                <p>Trained and runnable on 16GB VRAM. No cloud required — your data stays yours, your model runs local.</p>
+            </div>
+            <div class="feature">
+                <h3>Transparent Training</h3>
+                <p>Full training code, logs, and checkpoints available. Reproduce the results or fork for your own domain.</p>
+            </div>
+            <div class="feature">
+                <h3>LoRA Compatible</h3>
+                <p>Stage 2 training with LoRA rank=64 means you can fine-tune on your own data with minimal compute.</p>
+            </div>
+            <div class="feature">
+                <h3>Open Source</h3>
+                <p>Apache 2.0 licensed. Use it, modify it, ship it in your products. Knowledge wants to be free.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-inner">
+            <div>
+                <div class="stat-value">1.23B</div>
+                <div class="stat-label">Total Parameters</div>
+            </div>
+            <div>
+                <div class="stat-value">610M</div>
+                <div class="stat-label">Active per Token</div>
+            </div>
+            <div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Experts</div>
+            </div>
+            <div>
+                <div class="stat-value">23K</div>
+                <div class="stat-label">Training Examples</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://github.com/lumivore">GitHub</a>
+            <a href="https://huggingface.co/lumivore">HuggingFace</a>
+            <a href="https://discord.gg/lumivore">Discord</a>
+            <a href="mailto:hello@lumivore.ai">Contact</a>
+        </div>
+        <div class="copyright">
+            © 2026 Lumivore.ai — Knowledge Made Alive
+        </div>
+    </footer>
+
+    <script>
+        // Simple tab switching
+        document.querySelectorAll('.install-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
