@@ -84,16 +84,28 @@ pip install torch --index-url https://download.pytorch.org/whl/rocm6.2
 ### Download Model
 
 ```bash
-# From HuggingFace
+# From HuggingFace (LumiVore organization)
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 model = AutoModelForCausalLM.from_pretrained(
-    "dansan-claw/lumivore-1.2b",
+    "LumiVore/lumivore-1.2b",
     torch_dtype=torch.bfloat16,
     device_map="auto"
 )
-tokenizer = AutoTokenizer.from_pretrained("dansan-claw/lumivore-1.2b")
+tokenizer = AutoTokenizer.from_pretrained("LumiVore/lumivore-1.2b")
 ```
+
+### Training Datasets
+
+All training data is publicly available on HuggingFace:
+
+| Dataset | Description | Size |
+|---------|-------------|------|
+| [Stage 1](https://huggingface.co/datasets/LumiVore/lumivore-stage1-training-data) | General agentic (TerminalTraj + OpenThoughts) | ~11.6K examples |
+| [Stage 2](https://huggingface.co/datasets/LumiVore/lumivore-stage2-training-data) | OpenClaw-specific agent behavior | ~11.9K examples |
+| [Stage 3](https://huggingface.co/datasets/LumiVore/lumivore-stage3-identity-dataset) | Identity, conciseness, conversation | 150 examples |
+
+**Total**: ~23,650 training examples
 
 ### Usage
 
